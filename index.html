@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Antojitos "El Triciclo"</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f5f7fa;
+      color: #333;
+      margin: 0;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    img {
+        width: 300px;
+    }
+
+    .card {
+      background: white;
+      max-width: 400px;
+      margin: auto;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    h1 { color: #0a5; }
+
+    button {
+      background: #0a5;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+
+    button:hover { background: #097; }
+    
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img class="logo" src="img/logo.png" alt="logo">
+    <h1>Transferencia Bancaria</h1>
+    <p><strong>Banco:</strong> Banco Azteca</p>
+    <p><strong>Titular:</strong> Jorge Olvera</p>
+    <p><strong>CLABE:</strong> <span id="clabe">1276 8000 1228 1370 15</span> <button onclick="copiar('clabe')">Copiar</button></p>
+    <p><strong>Número Cuenta:</strong> <span id="cuenta">9787 0122 8137 01</span> <button onclick="copiar('cuenta')">Copiar</button></p>
+    <p><strong>Número Tarjeta:</strong> <span id="tarjeta">4831 1212 0068 6849</span> <button onclick="copiar('tarjeta')">Copiar</button></p>
+    <hr>
+    <a href="https://wa.me/5214423288199?text=Hola,%20te%20comparto%20el%20comprobante" target="_blank">
+        <button>Enviar comprobante por WhatsApp</button>
+    </a>
+
+  <script>
+    function copiar(id){
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text);
+      alert("Dato copiado al portapapeles ✅");
+    }
+  </script>
+</body>
+</html>
